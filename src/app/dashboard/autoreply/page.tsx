@@ -325,7 +325,7 @@ export default function AutoReplyPage() {
                                         </CardTitle>
                                         <div className="flex gap-2 flex-wrap text-xs">
                                             <Badge variant="outline" className="text-muted-foreground font-normal shrink-0">{rule.matchType}</Badge>
-                                            <Badge variant="secondary" className="font-normal shrink-0 text-[10px]">{rule.triggerType}</Badge>
+                                            <Badge variant="secondary" className="font-normal shrink-0 text-[13px]">{rule.triggerType}</Badge>
                                         </div>
                                     </div>
                                     <div className="shrink-0 flex gap-1">

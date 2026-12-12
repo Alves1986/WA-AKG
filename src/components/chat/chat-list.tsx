@@ -251,7 +251,7 @@ function ChatRow({
                             )}
                         </h4>
                         {chat.lastMessage && (
-                            <span className="text-[10px] text-muted-foreground flex-shrink-0">{getTimeLabel(chat.lastMessage.timestamp)}</span>
+                            <span className="text-[13px] text-muted-foreground flex-shrink-0">{getTimeLabel(chat.lastMessage.timestamp)}</span>
                         )}
                     </div>
                     <p className="text-xs text-muted-foreground truncate mt-0.5">{getMessagePreview(chat)}</p>
@@ -507,7 +507,7 @@ export function ChatList({ sessionId, onSelectChat, selectedJid }: ChatListProps
 
                 {isNewChatOpen && (
                     <div className="p-2.5 bg-muted/30 rounded-lg space-y-2 border border-border/40">
-                        <Label className="text-[10px] text-muted-foreground uppercase tracking-wider font-medium">{t("phoneNumber")}</Label>
+                        <Label className="text-[13px] text-muted-foreground uppercase tracking-wider font-medium">{t("phoneNumber")}</Label>
                         <div className="flex gap-1.5">
                             <Input placeholder="628123456789" value={newChatNumber}
                                 onChange={(e) => setNewChatNumber(e.target.value)}
@@ -538,7 +538,7 @@ export function ChatList({ sessionId, onSelectChat, selectedJid }: ChatListProps
                         endReached={handleEndReached} increaseViewportBy={200}
                         components={{ Footer: () => hasMore && !loading ? (
                             <div className="py-4 text-center">
-                                <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">{t("scrollForMore")}</span>
+                                <span className="text-[13px] font-medium text-muted-foreground uppercase tracking-wider">{t("scrollForMore")}</span>
                             </div>
                         ) : null }} />
                 )}

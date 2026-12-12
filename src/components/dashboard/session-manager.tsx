@@ -173,7 +173,7 @@ export function SessionManager({ user }: { user: any }) {
                                 onChange={e => setNewSessionId(e.target.value.replace(/[^a-zA-Z0-9-_]/g, ''))}
                                 placeholder={t("customIdPlaceholder")}
                             />
-                            <p className="text-[10px] text-muted-foreground">{t("customIdHint")}</p>
+                            <p className="text-[13px] text-muted-foreground">{t("customIdHint")}</p>
                         </div>
                         <Button onClick={createSession} disabled={loading}>
                             {loading ? t("creatingButton") : t("createButton")}
@@ -213,12 +213,12 @@ export function SessionManager({ user }: { user: any }) {
                                         <TableRow key={session.id} className="hover:bg-muted/20 dark:hover:bg-muted/5 transition-colors">
                                             <TableCell className="px-5 py-3 font-medium">
                                                 <div className="font-semibold text-slate-800 dark:text-slate-200 text-sm">{session.name}</div>
-                                                <div className="text-[11px] text-muted-foreground font-mono mt-0.5">{session.sessionId}</div>
+                                                <div className="text-[13px] text-muted-foreground font-mono mt-0.5">{session.sessionId}</div>
                                             </TableCell>
                                             <TableCell className="py-3">
                                                 <Badge 
                                                     variant={session.status === 'CONNECTED' ? 'default' : 'secondary'}
-                                                    className={`text-[10px] font-semibold transition-all px-2 py-0.5 shrink-0 inline-flex items-center ${
+                                                    className={`text-[13px] font-semibold transition-all px-2 py-0.5 shrink-0 inline-flex items-center ${
                                                         session.status === 'CONNECTED' 
                                                             ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 hover:bg-emerald-500/20' 
                                                             : 'bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700 hover:bg-slate-100'
@@ -234,7 +234,7 @@ export function SessionManager({ user }: { user: any }) {
                                                 {session.user ? (
                                                     <div className="leading-tight">
                                                         <div className="font-semibold text-slate-700 dark:text-slate-300 text-xs">{session.user.name || t("noName")}</div>
-                                                        <div className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">{session.user.email}</div>
+                                                        <div className="text-[13px] text-slate-400 dark:text-slate-500 mt-0.5">{session.user.email}</div>
                                                     </div>
                                                 ) : (
                                                     <span className="text-xs text-muted-foreground/50">-</span>

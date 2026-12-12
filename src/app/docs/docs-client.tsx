@@ -262,7 +262,7 @@ export function DocsClient({ content, toc }: DocsClientProps) {
                                 return !inline && match ? (
                                     <div className="rounded-xl overflow-hidden my-6 border border-gray-200 shadow-sm ring-1 ring-gray-900/5 bg-gray-950">
                                         <div className="bg-gray-50/90 px-4 py-2.5 flex items-center justify-between border-b border-gray-200">
-                                            <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">{match[1]}</span>
+                                            <span className="text-[13px] font-bold text-gray-500 uppercase tracking-wider">{match[1]}</span>
                                             <CopyButton code={codeStr} />
                                         </div>
                                         <pre className="text-gray-100 text-sm leading-loose overflow-x-auto p-5 m-0 selection:bg-gray-700">

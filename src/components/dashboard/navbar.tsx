@@ -208,7 +208,7 @@ export function Navbar({ appName }: NavbarProps) {
                                                     <p className="text-xs text-muted-foreground whitespace-normal break-words">
                                                         {n.message}
                                                     </p>
-                                                    <p className="text-[10px] text-slate-400">
+                                                    <p className="text-[13px] text-slate-400">
                                                         {format.relativeTime(new Date(n.createdAt), now)}
                                                     </p>
                                                 </div>

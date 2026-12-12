@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="luz" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#25d366" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#25d366" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="botao" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c8a47"/>
+      <stop offset="55%" stop-color="#147a3d"/>
+      <stop offset="100%" stop-color="#0e6b34"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <rect width="1200" height="630" fill="url(#luz)"/>
+  <!-- balão de conversa: a metáfora do gateway -->
+  <g transform="translate(600 218)">
+    <path d="M-92 62 L-118 118 L-38 82 Z" fill="#147a3d"/>
+    <rect x="-150" y="-92" width="300" height="168" rx="42" fill="url(#botao)"/>
+    <rect x="-150" y="-92" width="300" height="168" rx="42" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="-72" cy="-8" r="17" fill="#ffffff"/>
+    <circle cx="0" cy="-8" r="17" fill="#ffffff"/>
+    <circle cx="72" cy="-8" r="17" fill="#ffffff"/>
+  </g>
+  <text x="600" y="452" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="-2" fill="#f1f5f9">WA-AKG</text>
+  <text x="600" y="516" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="500" fill="#cbd5e1">WhatsApp Gateway — sessões, auto-respostas e API</text>
+</svg>

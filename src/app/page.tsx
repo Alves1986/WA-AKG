@@ -12,11 +12,13 @@ export const metadata = {
     description: "Self-hosted WhatsApp Gateway with Multi-device support, Auto-replies, and API integration.",
     type: "website",
     url: process.env.NEXT_PUBLIC_APP_URL || "https://wa-akg.app",
+    images: [{ url: "/og.svg", width: 1200, height: 630, alt: "WA-AKG — WhatsApp Gateway" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "WA-AKG | Premium WhatsApp Gateway",
     description: "Self-hosted WhatsApp Gateway with Multi-device support, Auto-replies, and API integration.",
+    images: ["/og.svg"],
   },
 };
 
@@ -44,9 +46,9 @@ export default function Home() {
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
-            <Link href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Features</Link>
-            <Link href="/docs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">API & Docs</Link>
-            <Link href="https://github.com/mrifqidaffaaditya/WA-AKG" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="#features" className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Features</Link>
+            <Link href="/docs" className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">API & Docs</Link>
+            <Link href="https://github.com/mrifqidaffaaditya/WA-AKG" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               <Github className="h-4 w-4" /> GitHub
             </Link>
           </nav>
@@ -68,13 +70,13 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative pt-32 pb-40 lg:pt-48 lg:pb-56 overflow-hidden flex items-center justify-center min-h-[90vh]">
+        <section className="relative pt-28 pb-24 lg:pt-44 lg:pb-40 overflow-hidden flex items-center justify-center bg-[radial-gradient(70%_55%_at_50%_0%,rgba(20,122,61,0.16),transparent_70%),radial-gradient(40%_40%_at_85%_100%,rgba(37,99,235,0.10),transparent_70%),linear-gradient(180deg,rgba(20,122,61,0.06),transparent_60%)]">
           {/* Animated Ambient Elements */}
           <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] bg-emerald-400/20 dark:bg-emerald-500/10 rounded-full blur-[100px] animate-float" />
           <div className="absolute bottom-1/4 right-1/4 translate-x-1/3 translate-y-1/3 w-[30rem] h-[30rem] bg-blue-500/20 dark:bg-blue-600/10 rounded-full blur-[100px] animate-float" style={{ animationDelay: '2s' }} />
 
           <div className="container px-4 md:px-6 relative z-10">
-            <div className="flex flex-col items-center text-center space-y-10 max-w-[5xl] mx-auto">
+            <div className="flex flex-col items-center text-center space-y-7 max-w-[5xl] mx-auto">
 
               <div className="inline-flex items-center rounded-full glass-panel px-4 py-1.5 text-sm font-medium text-foreground/80 animate-in fade-in slide-in-from-bottom-8 duration-1000">
                 <span className="relative flex h-2 w-2 mr-3">
@@ -86,18 +88,18 @@ export default function Home() {
               </div>
 
               <div className="space-y-6">
-                <h1 className="text-5xl font-extrabold tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl w-full">
+                <h1 className="text-[42px] leading-[1.02] font-extrabold tracking-tighter sm:text-6xl md:text-7xl lg:text-8xl w-full">
                   <span className="block text-foreground pb-2">Next-Gen WhatsApp</span>
                   <span className="text-gradient block pb-2">Gateway Engine.</span>
                 </h1>
                 <p className="mx-auto max-w-[42rem] text-muted-foreground text-lg sm:text-xl leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-150">
-                  The complete open-source solution for managing WhatsApp sessions, orchestrating smart auto-replies, and integrating via a robust REST API.
+                  The complete open-source solution for WhatsApp sessions, smart auto-replies, and a robust REST API.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-5 pt-4 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 w-full sm:w-auto px-4">
+              <div className="flex flex-col sm:flex-row gap-4 pt-2 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 w-full sm:w-auto px-4">
                 <Link href="/dashboard" className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full h-14 px-8 rounded-full text-base sm:text-lg shadow-2xl shadow-primary/30 hover:shadow-primary/40 group">
+                  <Button size="lg" data-cta="principal" className="w-full h-14 px-8 rounded-full text-base sm:text-lg group">
                     Enter Dashboard
                     <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </Button>
@@ -114,8 +116,7 @@ export default function Home() {
         </section>
 
         {/* Features Grid */}
-        <section id="features" className="py-32 relative">
-          <div className="absolute inset-0 bg-slate-50/50 dark:bg-slate-900/30 border-y border-border" />
+        <section id="features" className="py-24 relative bg-[radial-gradient(60%_50%_at_50%_0%,rgba(20,122,61,0.10),transparent_70%),linear-gradient(180deg,rgba(15,23,42,0.04),transparent_55%)] border-y border-border">
           <div className="container px-4 md:px-6 relative z-10">
             <div className="text-center mb-20">
               <h2 className="text-3xl font-bold tracking-tight sm:text-5xl mb-6 text-foreground">Engineered for Scale</h2>
@@ -128,42 +129,42 @@ export default function Home() {
               <FeatureCard
                 icon={<Zap className="h-6 w-6 text-amber-500" />}
                 title="Instant API & Webhooks"
-                description="Send messages, media, and handle incoming events instantly via our robust REST API."
+                description="Send messages and media, and handle events instantly via REST API."
               />
               <FeatureCard
                 icon={<MessageSquare className="h-6 w-6 text-blue-500" />}
                 title="Smart Auto Replies"
-                description="Set up intelligent, keyword-based auto-replies to automate customer interactions 24/7."
+                description="Keyword-based auto-replies that answer customers around the clock."
               />
               <FeatureCard
                 icon={<Clock className="h-6 w-6 text-purple-500" />}
                 title="Precision Scheduler"
-                description="Schedule targeted messages for future delivery. Perfect for campaigns and reminders."
+                description="Schedule messages for later delivery — campaigns and reminders."
               />
               <FeatureCard
                 icon={<Shield className="h-6 w-6 text-emerald-500" />}
                 title="Secure & Private"
-                description="Self-hosted architecture guarantees your data and sessions stay entirely under your control."
+                description="Self-hosted: your data and sessions stay under your control."
               />
               <FeatureCard
                 icon={<Code className="h-6 w-6 text-rose-500" />}
                 title="Developer Experience"
-                description="Built on TypeScript with comprehensive Swagger documentation and strict typing."
+                description="TypeScript, strict typing, and full Swagger documentation."
               />
               <FeatureCard
                 icon={<Globe className="h-6 w-6 text-cyan-500" />}
                 title="Multi-Session Mastery"
-                description="Connect, monitor, and control multiple distinct WhatsApp numbers from one unified dashboard."
+                description="Many WhatsApp numbers, monitored from one dashboard."
               />
             </div>
           </div>
         </section>
 
         {/* Tech Stack */}
-        <section className="py-24 relative overflow-hidden">
+        <section className="py-24 relative overflow-hidden bg-[radial-gradient(50%_60%_at_50%_100%,rgba(20,122,61,0.12),transparent_70%),linear-gradient(0deg,rgba(15,23,42,0.04),transparent_60%)]">
           <div className="container px-4 md:px-6 text-center">
             <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-12">Built with Industry Standards</p>
-            <div className="flex flex-wrap justify-center gap-12 md:gap-20 opacity-60 hover:opacity-100 transition-opacity duration-500">
+            <div className="flex flex-wrap justify-center gap-12 md:gap-20 text-muted-foreground">
               <span className="text-xl md:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight"><div className="h-3 w-3 rounded-full bg-foreground shadow-[0_0_10px_currentColor]"></div>Next.js</span>
               <span className="text-xl md:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight"><div className="h-3 w-3 rounded-full bg-blue-500 shadow-[0_0_10px_currentColor]"></div>TypeScript</span>
               <span className="text-xl md:text-2xl font-bold flex items-center gap-3 text-foreground tracking-tight"><div className="h-3 w-3 rounded-full bg-emerald-500 shadow-[0_0_10px_currentColor]"></div>Baileys</span>
@@ -171,9 +172,22 @@ export default function Home() {
             </div>
           </div>
         </section>
+        {/* Chamada final: repete o CTA depois das features */}
+        <section className="py-24 relative bg-[radial-gradient(60%_70%_at_50%_100%,rgba(20,122,61,0.16),transparent_70%),linear-gradient(0deg,rgba(20,122,61,0.06),transparent_60%)]">
+          <div className="container px-4 md:px-6 text-center flex flex-col items-center">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4 text-foreground">Your WhatsApp, under your control.</h2>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">Connect a number, set the replies, and watch it work.</p>
+            <Button asChild size="lg" data-cta="principal" className="h-14 px-8 rounded-full text-base sm:text-lg group">
+              <Link href="/dashboard">
+                Enter Dashboard
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Button>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-border/50 bg-background/50 backdrop-blur-xl py-12 relative z-10">
+      <footer className="border-t border-border/50 py-12 relative z-10 bg-[radial-gradient(60%_80%_at_50%_0%,rgba(20,122,61,0.10),transparent_70%),linear-gradient(180deg,rgba(15,23,42,0.05),transparent)]">
         <div className="container px-4 md:px-6 max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex items-center gap-3">
@@ -183,9 +197,9 @@ export default function Home() {
               <span className="text-xl font-bold text-foreground">WA-AKG</span>
             </div>
             <div className="flex gap-8 text-sm font-medium">
-              <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy</Link>
-              <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">Terms</Link>
-              <Link href="https://github.com/mrifqidaffaaditya/WA-AKG" className="text-muted-foreground hover:text-foreground transition-colors">GitHub</Link>
+              <Link href="/privacy" className="inline-flex min-h-11 items-center px-2 text-muted-foreground hover:text-foreground transition-colors">Privacy</Link>
+              <Link href="/terms" className="inline-flex min-h-11 items-center px-2 text-muted-foreground hover:text-foreground transition-colors">Terms</Link>
+              <Link href="https://github.com/mrifqidaffaaditya/WA-AKG" className="inline-flex min-h-11 items-center px-2 text-muted-foreground hover:text-foreground transition-colors">GitHub</Link>
             </div>
             <p className="text-sm text-muted-foreground">
               © {new Date().getFullYear()} WA-AKG. Released under MIT.
@@ -199,9 +213,9 @@ export default function Home() {
 
 function FeatureCard({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) {
   return (
-    <div className="group relative p-8 glass-panel rounded-[2rem] hover-lift overflow-hidden">
+    <div className="group relative p-8 glass-panel rounded-[2rem] hover-lift overflow-hidden depth-2 text-center">
       <div className="absolute inset-0 bg-gradient-to-br from-white/40 to-white/0 dark:from-white/5 dark:to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-      <div className="relative z-10">
+      <div className="relative z-10 flex flex-col items-center">
         <div className="mb-6 inline-flex p-4 rounded-2xl bg-background/50 backdrop-blur-md shadow-sm border border-border group-hover:scale-110 transition-transform duration-500 ease-out">
           {icon}
         </div>

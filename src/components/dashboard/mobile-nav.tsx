@@ -35,7 +35,7 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
             <SheetContent side="left" className="w-[85vw] sm:w-[320px] p-0 flex flex-col">
                 <SheetHeader className="px-5 py-4 text-left border-b border-slate-100">
                     <SheetTitle className="text-xl font-bold text-slate-800">{appName}</SheetTitle>
-                    <SheetDescription className="text-[11px] text-slate-400 -mt-1">{t("common.tagline")}</SheetDescription>
+                    <SheetDescription className="text-[13px] text-slate-400 -mt-1">{t("common.tagline")}</SheetDescription>
                 </SheetHeader>
 
                 <nav className="flex-1 px-3 py-3 overflow-y-auto space-y-1">
@@ -50,7 +50,7 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
                         return (
                             <div key={group.key} className="mb-1">
                                 {group.key !== "main" && (
-                                    <p className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                    <p className="px-3 py-1.5 text-[13px] font-semibold uppercase tracking-wider text-slate-400">
                                         {t(`nav.groups.${group.key}`)}
                                     </p>
                                 )}
@@ -94,7 +94,7 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
                         </div>
                         <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium text-slate-700 truncate">{session?.user?.name || t("common.user")}</p>
-                            <p className="text-[11px] text-slate-400 truncate">{session?.user?.email}</p>
+                            <p className="text-[13px] text-slate-400 truncate">{session?.user?.email}</p>
                         </div>
                     </div>
                     <LanguageSwitcher className="w-full mb-2" />
@@ -109,7 +109,7 @@ export function MobileNav({ appName = "WA-AKG" }: { appName?: string }) {
                     >
                         <LogOut size={14} /> {t("common.signOut")}
                     </Button>
-                    <p className="text-[10px] text-slate-300 text-center mt-2 font-mono">v{pkg.version}</p>
+                    <p className="text-[13px] text-slate-300 text-center mt-2 font-mono">v{pkg.version}</p>
                 </div>
             </SheetContent>
         </Sheet>

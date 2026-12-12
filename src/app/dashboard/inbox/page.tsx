@@ -149,7 +149,7 @@ export default function InboxPage() {
                         )}>
                         {f === "all" ? t("filterAll") : f === "unread" ? t("filterUnread") : t("filterRead")}
                         {f === "unread" && unreadCount > 0 && (
-                            <span className="ml-1.5 text-[10px] opacity-70">({unreadCount})</span>
+                            <span className="ml-1.5 text-[13px] opacity-70">({unreadCount})</span>
                         )}
                     </button>
                 ))}
@@ -224,14 +224,14 @@ export default function InboxPage() {
 
                                     {/* Footer: time + href badge */}
                                     <div className="flex items-center gap-2 mt-2">
-                                        <span className="text-[10px] text-muted-foreground">
+                                        <span className="text-[13px] text-muted-foreground">
                                             {formatDistanceToNow(new Date(n.createdAt), { addSuffix: true })}
                                         </span>
-                                        <Badge variant="outline" className="text-[9px] px-1.5 py-0 h-4 font-normal">
+                                        <Badge variant="outline" className="text-[13px] px-1.5 py-0 h-4 font-normal">
                                             {n.type}
                                         </Badge>
                                         {n.href && (
-                                            <span className="text-[10px] text-primary flex items-center gap-0.5 ml-auto">
+                                            <span className="text-[13px] text-primary flex items-center gap-0.5 ml-auto">
                                                 <ExternalLink className="h-3 w-3" /> {t("clickToView")}
                                             </span>
                                         )}
@@ -258,7 +258,7 @@ export default function InboxPage() {
                     })}
 
                     {/* Summary */}
-                    <p className="text-[10px] text-center text-muted-foreground pt-4 pb-8">
+                    <p className="text-[13px] text-center text-muted-foreground pt-4 pb-8">
                         {t("summaryShowing", { current: filtered.length, total: notifications.length })}
                     </p>
                 </div>

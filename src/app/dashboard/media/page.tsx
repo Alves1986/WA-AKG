@@ -320,7 +320,7 @@ export default function MediaPage() {
                             <div className={`h-9 w-9 rounded-lg ${s.bg} flex items-center justify-center`}>{s.icon}</div>
                             <div>
                                 <p className="text-lg font-bold text-foreground">{s.value}</p>
-                                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{s.label}</p>
+                                <p className="text-[13px] text-muted-foreground uppercase tracking-wider">{s.label}</p>
                             </div>
                         </CardContent>
                     </Card>
@@ -396,7 +396,7 @@ export default function MediaPage() {
                                         </div>
                                         <div>
                                             <h2 className="text-sm font-bold text-foreground leading-tight text-left">{userGroup.ownerName}</h2>
-                                            <p className="text-[10px] text-muted-foreground text-left">{t("userAccount")}</p>
+                                            <p className="text-[13px] text-muted-foreground text-left">{t("userAccount")}</p>
                                         </div>
                                     </button>
                                     <div className="flex items-center gap-3 text-xs text-muted-foreground bg-muted/30 px-3 py-1 rounded-full">
@@ -426,7 +426,7 @@ export default function MediaPage() {
                                                              </div>
                                                              <div className="flex-1 min-w-0">
                                                                  <p className="text-sm font-semibold text-foreground truncate">{sessionGroup.sessionName}</p>
-                                                                 <p className="text-[10px] text-muted-foreground truncate">{sessionGroup.sessionId}</p>
+                                                                 <p className="text-[13px] text-muted-foreground truncate">{sessionGroup.sessionId}</p>
                                                              </div>
                                                          </button>
                                                          <div className="flex items-center gap-3 text-xs text-muted-foreground">
@@ -452,7 +452,7 @@ export default function MediaPage() {
                                                                                  <ChevronIcon id={senderKey} />
                                                                                  <Contact className="h-3.5 w-3.5 text-muted-foreground/70 flex-shrink-0" />
                                                                                  <span className="text-xs font-medium text-foreground truncate">{sender.senderDisplay}</span>
-                                                                                 <span className="text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded ml-1">
+                                                                                 <span className="text-[13px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded ml-1">
                                                                                      {sender.files.length} • {formatFileSize(sender.totalSize)}
                                                                                  </span>
                                                                              </button>
@@ -475,7 +475,7 @@ export default function MediaPage() {
                                                                                                      ) : (
                                                                                                          <div className="flex flex-col items-center gap-1">
                                                                                                              {getTypeIcon(file.type)}
-                                                                                                             <span className="text-[9px] text-muted-foreground uppercase font-medium">{file.ext}</span>
+                                                                                                             <span className="text-[13px] text-muted-foreground uppercase font-medium">{file.ext}</span>
                                                                                                          </div>
                                                                                                      )}
                                                                                                      <div className={`absolute top-1 left-1 transition-opacity ${isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
@@ -493,9 +493,9 @@ export default function MediaPage() {
                                                                                                      </div>
                                                                                                  </div>
                                                                                                  <div className="p-1.5 px-2">
-                                                                                                     <p className="text-[10px] font-medium text-foreground truncate" title={file.name}>{file.name}</p>
+                                                                                                     <p className="text-[13px] font-medium text-foreground truncate" title={file.name}>{file.name}</p>
                                                                                                      <div className="flex items-center justify-between mt-1">
-                                                                                                         <span className="text-[9px] text-muted-foreground font-medium">{formatFileSize(file.size)}</span>
+                                                                                                         <span className="text-[13px] text-muted-foreground font-medium">{formatFileSize(file.size)}</span>
                                                                                                          <span className="text-[8px] text-muted-foreground">{new Date(file.createdAt).toLocaleDateString([], { month: "short", day: "numeric" })}</span>
                                                                                                      </div>
                                                                                                  </div>
