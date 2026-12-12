@@ -33,6 +33,13 @@ export async function proxy(request: NextRequest) {
             return NextResponse.next();
         }
 
+        // Ministral onboarding webhook: no session/API key by design.
+        // The route itself validates the HMAC signature and timestamp
+        // before enqueueing anything, so let only this POST through.
+        if (pathname === "/api/hooks/ministral" && request.method === "POST") {
+            return NextResponse.next();
+        }
+
         // Check for API key in header
         const apiKey = request.headers.get("x-api-key");
         if (apiKey) {
