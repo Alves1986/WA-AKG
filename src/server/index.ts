@@ -1,3 +1,5 @@
+// Must be first: suppress Signal session material from console/logs
+import "../lib/console-guard";
 import { loadEnvConfig } from "@next/env";
 // Load environment variables before any other imports/logic
 loadEnvConfig(process.cwd());
