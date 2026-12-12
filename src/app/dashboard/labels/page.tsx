@@ -492,13 +492,13 @@ export default function LabelsPage() {
                                                         className="flex items-center justify-between p-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors"
                                                     >
                                                         <div className="flex items-center gap-2 min-w-0">
-                                                            <div className="h-7 w-7 rounded-full bg-primary/10 flex items-center justify-center text-[10px] font-bold text-primary shrink-0">
+                                                            <div className="h-7 w-7 rounded-full bg-primary/10 flex items-center justify-center text-[13px] font-bold text-primary shrink-0">
                                                                 {(cl.contactName || cl.chatJid).charAt(0).toUpperCase()}
                                                             </div>
                                                             <div className="min-w-0">
                                                                 <p className="text-sm font-medium truncate">{cl.contactName || cl.chatJid}</p>
                                                                 {cl.contactName && (
-                                                                    <p className="text-[11px] text-muted-foreground font-mono truncate">{cl.chatJid}</p>
+                                                                    <p className="text-[13px] text-muted-foreground font-mono truncate">{cl.chatJid}</p>
                                                                 )}
                                                             </div>
                                                         </div>
@@ -598,9 +598,9 @@ export default function LabelsPage() {
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <p className="text-sm font-medium truncate">{c.name || c.notify || tCommon("unknown")}</p>
-                                            <p className="text-[11px] text-muted-foreground font-mono truncate">{c.jid}</p>
+                                            <p className="text-[13px] text-muted-foreground font-mono truncate">{c.jid}</p>
                                         </div>
-                                        <Badge variant="outline" className="text-[10px] shrink-0">{t("assign")}</Badge>
+                                        <Badge variant="outline" className="text-[13px] shrink-0">{t("assign")}</Badge>
                                     </button>
                                 ))
                             ) : contactSearch.trim() ? (

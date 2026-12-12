@@ -294,11 +294,11 @@ export default function SessionDetailPage() {
                                                     {t("linkButton")}
                                                 </Button>
                                             </div>
-                                            <p className="text-[10px] text-muted-foreground text-center">{t("phoneInstruction")}</p>
+                                            <p className="text-[13px] text-muted-foreground text-center">{t("phoneInstruction")}</p>
                                         </div>
                                         {pairingCode && (
                                             <div className="mt-4 p-4 bg-slate-900 rounded-lg w-full max-w-[320px] text-center border-2 border-slate-700 shadow-xl relative group/code">
-                                                <div className="text-[10px] text-slate-400 uppercase tracking-[0.2em] mb-2 font-semibold">{t("yourPairingCode")}</div>
+                                                <div className="text-[13px] text-slate-400 uppercase tracking-[0.2em] mb-2 font-semibold">{t("yourPairingCode")}</div>
                                                 <div
                                                     className="text-3xl font-mono font-bold text-white tracking-[0.3em] flex justify-center cursor-pointer hover:text-blue-400 transition-colors py-2"
                                                     onClick={() => copyToClipboard(pairingCode)}
@@ -319,7 +319,7 @@ export default function SessionDetailPage() {
                                                 >
                                                     <Copy className="h-3.5 w-3.5" />
                                                 </Button>
-                                                <div className="text-[9px] text-slate-500 mt-2 italic">{t("enterCodeOnPhone")}</div>
+                                                <div className="text-[13px] text-slate-500 mt-2 italic">{t("enterCodeOnPhone")}</div>
                                             </div>
                                         )}
                                     </div>

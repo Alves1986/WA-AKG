@@ -41,7 +41,7 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                         <h1 className="text-xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">
                             {appName}
                         </h1>
-                        <p className="text-[10px] text-muted-foreground mt-0.5 font-medium">{t("tagline")}</p>
+                        <p className="text-[13px] text-muted-foreground mt-0.5 font-medium">{t("tagline")}</p>
                     </>
                 )}
             </div>
@@ -79,7 +79,7 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                             </div>
                             <div suppressHydrationWarning={true} className="flex-1 min-w-0">
                                 <p className="text-sm font-semibold text-foreground truncate">{userName || t("user")}</p>
-                                <p className="text-[10px] text-muted-foreground truncate">{userEmail}</p>
+                                <p className="text-[13px] text-muted-foreground truncate">{userEmail}</p>
                             </div>
                         </div>
                         <Button
@@ -90,7 +90,7 @@ export function SidebarShell({ appName, userName, userEmail, version }: SidebarS
                         >
                             <LogOut size={14} /> {t("signOut")}
                         </Button>
-                        <p className="text-[9px] text-muted-foreground/50 text-center mt-2 font-mono">v{version}</p>
+                        <p className="text-[13px] text-muted-foreground/50 text-center mt-2 font-mono">v{version}</p>
                     </>
                 )}
             </div>

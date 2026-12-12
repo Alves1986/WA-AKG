@@ -69,11 +69,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title: appDefaultTitle,
       description: APP_DESCRIPTION,
       url: APP_URL,
+      images: [{ url: "/og.svg", width: 1200, height: 630, alt: `${appName} — WhatsApp Gateway` }],
     },
     twitter: {
       card: "summary_large_image",
       title: appDefaultTitle,
       description: APP_DESCRIPTION,
+      images: ["/og.svg"],
     },
     other: {
       "mobile-web-app-capable": "yes",

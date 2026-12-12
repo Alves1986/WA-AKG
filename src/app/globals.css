@@ -8,6 +8,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  /* Chicote: piso tipográfico — nada abaixo de 13px; leitura 16px */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.15rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
   --color-sidebar-ring: var(--sidebar-ring);
@@ -64,7 +69,8 @@
   --popover-foreground: #0f172a;
 
   /* Primary — WhatsApp green */
-  --primary: #25d366;
+  /* Verde WhatsApp escurecido p/ texto branco ≥4.5:1 (#25d366 c/ branco = 1,98:1) */
+  --primary: #147a3d;
   --primary-foreground: #ffffff;
 
   /* Secondary */
@@ -72,12 +78,12 @@
   --secondary-foreground: #475569;
 
   --muted: #f8fafc;
-  --muted-foreground: #64748b;
+  --muted-foreground: #52657d;
 
   --accent: #f0f2f5;
   --accent-foreground: #0f172a;
 
-  --destructive: #ef4444;
+  --destructive: #c81e1e;
   --destructive-foreground: #ffffff;
 
   --border: #e2e8f0;
@@ -86,11 +92,11 @@
 
   /* OpenWA extra tokens (no shadcn equivalent) */
   --primary-text: #167c3b;
-  --primary-hover: #1da851;
-  --primary-soft: rgba(37, 211, 102, 0.12);
+  --primary-hover: #0e6b34;
+  --primary-soft: rgba(20, 122, 61, 0.12);
   --focus-ring: #167c3b;
   --control-border: #7b8aa0;
-  --error: #ef4444;
+  --error: #c81e1e;
   --error-text: #b93232;
   --success: #22c55e;
   --success-text: #157b3b;
@@ -106,9 +112,9 @@
 
   --sidebar: #ffffff;
   --sidebar-foreground: #475569;
-  --sidebar-primary: #25d366;
+  --sidebar-primary: #147a3d;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgba(37, 211, 102, 0.12);
+  --sidebar-accent: rgba(20, 122, 61, 0.12);
   --sidebar-accent-foreground: #167c3b;
   --sidebar-border: #e2e8f0;
   --sidebar-ring: #167c3b;
@@ -126,8 +132,9 @@
   --popover-foreground: #f1f5f9;
 
   /* Primary — WhatsApp green */
+  /* No escuro o verde vivo fica, mas o texto sobre ele é verde-quase-preto (7,5:1) */
   --primary: #25d366;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #052e16;
 
   --secondary: #202c33;
   --secondary-foreground: #cbd5e1;
@@ -138,8 +145,8 @@
   --accent: #202c33;
   --accent-foreground: #f1f5f9;
 
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
+  --destructive: #f87171;
+  --destructive-foreground: #450a0a;
 
   --border: #334155;
   --input: #68788f;
@@ -147,16 +154,16 @@
 
   /* OpenWA extra tokens (dark) */
   --primary-text: #25d366;
-  --primary-hover: #1da851;
+  --primary-hover: #4be07f;
   --primary-soft: color-mix(in srgb, #25d366 18%, transparent);
   --focus-ring: #25d366;
   --control-border: #68788f;
-  --error: #ef4444;
-  --error-text: #f77b7b;
+  --error: #f87171;
+  --error-text: #fca5a5;
   --success: #22c55e;
-  --success-text: #157b3b;
+  --success-text: #4ade80;
   --warning: #f59e0b;
-  --warning-text: #935f06;
+  --warning-text: #fbbf24;
   --info: #60a5fa;
 
   --chart-1: #25d366;
@@ -168,7 +175,7 @@
   --sidebar: #1e293b;
   --sidebar-foreground: #cbd5e1;
   --sidebar-primary: #25d366;
-  --sidebar-primary-foreground: #ffffff;
+  --sidebar-primary-foreground: #052e16;
   --sidebar-accent: color-mix(in srgb, #25d366 18%, transparent);
   --sidebar-accent-foreground: #25d366;
   --sidebar-border: #334155;
@@ -181,6 +188,17 @@
   }
   body {
     @apply bg-background text-foreground tracking-tight scroll-smooth;
+    font-size: 1rem;
+    line-height: 1.5;
+    /* Atmosfera: luz verde difusa vindo de cima sobre a base (nunca fundo chapado) */
+    background-image:
+      radial-gradient(70% 45% at 50% 0%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 70%),
+      radial-gradient(45% 35% at 88% 100%, color-mix(in srgb, var(--info) 6%, transparent), transparent 70%);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
@@ -194,9 +212,36 @@
     @apply bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/50;
   }
 
+  /* Título em verde legível (≥4.5:1 no claro); gradiente transparente media 1:1 */
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-500;
+    color: var(--primary-text);
   }
+  .dark .text-gradient {
+    color: var(--primary);
+  }
+
+  /* Profundidade em camadas: contato + média + longa, brilho no topo */
+  .depth-1 {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(15 23 42 / 0.14), 0 2px 6px rgb(15 23 42 / 0.1);
+  }
+  .depth-2 {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 2px 4px rgb(15 23 42 / 0.1), 0 12px 24px -6px rgb(15 23 42 / 0.18), 0 24px 48px -16px rgb(15 23 42 / 0.18);
+  }
+  .depth-3 {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 4px 8px rgb(15 23 42 / 0.12), 0 24px 40px -12px rgb(15 23 42 / 0.28), 0 48px 80px -24px rgb(15 23 42 / 0.3);
+  }
+  /* CTA com relevo: gradiente, brilho no topo, espessura embaixo, sombra da própria cor */
+  .cta-relief {
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--primary) 82%, white), var(--primary) 55%, color-mix(in srgb, var(--primary) 88%, black));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -2px 0 rgb(0 0 0 / 0.22),
+      0 1px 0 color-mix(in srgb, var(--primary) 70%, black),
+      0 10px 24px -8px color-mix(in srgb, var(--primary) 55%, transparent),
+      0 3px 6px rgb(15 23 42 / 0.25);
+  }
+  .cta-relief:hover { transform: translateY(-1px); }
+  .cta-relief:active { transform: translateY(1px); }
 
   .hover-lift {
     @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/20;
@@ -231,5 +276,40 @@
       opacity: 1;
       transform: scale(1.05);
     }
+  }
+}
+
+/* Alvo de toque ≥44px onde o dedo manda (celular/tablet), sem inflar o desktop */
+@media (pointer: coarse) {
+  [data-slot="button"],
+  [data-slot="input"],
+  [data-slot="select-trigger"],
+  [data-slot="tabs-trigger"],
+  [data-slot="pagination-link"] {
+    min-height: 44px;
+  }
+  [data-slot="button"][data-size^="icon"] {
+    min-width: 44px;
+  }
+  nav a,
+  footer a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Movimento: quem pede menos movimento não vê animação contínua nem rolagem suave */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto !important;
   }
 }

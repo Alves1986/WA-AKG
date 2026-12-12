@@ -352,7 +352,7 @@ export function InteractiveMessageDialog({
                                             <h4 className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
                                                 {preset.title}
                                             </h4>
-                                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                                            <span className="text-[13px] font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                                                 {preset.badge}
                                             </span>
                                         </div>
@@ -363,14 +363,14 @@ export function InteractiveMessageDialog({
 
                                         {/* Mock preview buttons */}
                                         <div className="bg-muted/40 rounded-lg p-2.5 mb-4 border border-border/30 space-y-1.5">
-                                            <p className="text-[11px] font-medium text-foreground line-clamp-2">
+                                            <p className="text-[13px] font-medium text-foreground line-clamp-2">
                                                 {preset.payload.body}
                                             </p>
                                             <div className="pt-1.5 border-t border-border/40 space-y-1">
                                                 {preset.payload.buttons.map((b: any, i) => (
                                                     <div
                                                         key={i}
-                                                        className="text-[10px] font-medium py-1 px-2 rounded bg-background/80 border border-border/50 text-center text-primary flex items-center justify-center gap-1.5 shadow-2xs"
+                                                        className="text-[13px] font-medium py-1 px-2 rounded bg-background/80 border border-border/50 text-center text-primary flex items-center justify-center gap-1.5 shadow-2xs"
                                                     >
                                                         {b.type === "cta_url" && <ExternalLink className="h-3 w-3" />}
                                                         {b.type === "cta_call" && <PhoneCall className="h-3 w-3" />}
@@ -475,7 +475,7 @@ export function InteractiveMessageDialog({
                                                 className="p-3 rounded-lg border border-border/60 bg-muted/20 space-y-2 text-xs"
                                             >
                                                 <div className="flex items-center gap-2">
-                                                    <span className="h-5 w-5 rounded-full bg-primary/10 text-primary text-[10px] font-semibold flex items-center justify-center shrink-0">
+                                                    <span className="h-5 w-5 rounded-full bg-primary/10 text-primary text-[13px] font-semibold flex items-center justify-center shrink-0">
                                                         {index + 1}
                                                     </span>
                                                     <div className="w-36 shrink-0">
@@ -525,7 +525,7 @@ export function InteractiveMessageDialog({
                                                                 handleUpdateButton(btn.id, "value", e.target.value)
                                                             }
                                                             placeholder={t("placeholderUrl")}
-                                                            className="h-7 text-[11px]"
+                                                            className="h-7 text-[13px]"
                                                         />
                                                     )}
                                                     {btn.type === "cta_call" && (
@@ -535,7 +535,7 @@ export function InteractiveMessageDialog({
                                                                 handleUpdateButton(btn.id, "value", e.target.value)
                                                             }
                                                             placeholder={t("placeholderPhone")}
-                                                            className="h-7 text-[11px]"
+                                                            className="h-7 text-[13px]"
                                                         />
                                                     )}
                                                     {btn.type === "cta_copy" && (
@@ -545,7 +545,7 @@ export function InteractiveMessageDialog({
                                                                 handleUpdateButton(btn.id, "value", e.target.value)
                                                             }
                                                             placeholder={t("placeholderCopy")}
-                                                            className="h-7 text-[11px]"
+                                                            className="h-7 text-[13px]"
                                                         />
                                                     )}
                                                     {btn.type === "quick_reply" && (
@@ -555,7 +555,7 @@ export function InteractiveMessageDialog({
                                                                 handleUpdateButton(btn.id, "value", e.target.value)
                                                             }
                                                             placeholder={t("placeholderQuickId")}
-                                                            className="h-7 text-[11px]"
+                                                            className="h-7 text-[13px]"
                                                         />
                                                     )}
                                                     {btn.type === "single_select" && (
@@ -565,7 +565,7 @@ export function InteractiveMessageDialog({
                                                                 handleUpdateButton(btn.id, "value", e.target.value)
                                                             }
                                                             placeholder={t("placeholderListItems")}
-                                                            className="h-7 text-[11px]"
+                                                            className="h-7 text-[13px]"
                                                         />
                                                     )}
                                                 </div>
@@ -595,11 +595,11 @@ export function InteractiveMessageDialog({
                                                 {body || t("bodyPlaceholder")}
                                             </p>
                                             {footer && (
-                                                <p className="text-[10px] text-muted-foreground pt-1 border-t border-border/20">
+                                                <p className="text-[13px] text-muted-foreground pt-1 border-t border-border/20">
                                                     {footer}
                                                 </p>
                                             )}
-                                            <div className="text-[9px] text-muted-foreground text-right mt-1">
+                                            <div className="text-[13px] text-muted-foreground text-right mt-1">
                                                 12:00 PM ✓✓
                                             </div>
                                         </div>
@@ -624,7 +624,7 @@ export function InteractiveMessageDialog({
                                         )}
                                     </div>
 
-                                    <span className="text-[10px] text-muted-foreground mt-3">
+                                    <span className="text-[13px] text-muted-foreground mt-3">
                                         {t("nativeFlowClient")}
                                     </span>
                                 </div>

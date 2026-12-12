@@ -97,7 +97,7 @@ export default function RegisterPage() {
     }
 
     return (
-        <div className="flex items-center justify-center min-h-screen relative overflow-hidden bg-background py-12">
+        <div className="flex items-center justify-center min-h-screen relative overflow-hidden py-12 bg-[radial-gradient(70%_55%_at_50%_0%,rgba(20,122,61,0.16),transparent_70%),radial-gradient(40%_40%_at_85%_100%,rgba(37,99,235,0.10),transparent_70%)]">
             <div className="absolute top-4 right-4 z-20">
                 <LanguageSwitcher />
             </div>
@@ -197,7 +197,7 @@ export default function RegisterPage() {
                             />
 
                             <Button
-                                type="submit"
+                                type="submit" data-cta="principal"
                                 size="lg"
                                 className="w-full h-12 rounded-xl text-base shadow-lg shadow-primary/20 hover:shadow-primary/30 mt-4"
                                 disabled={loading}
@@ -221,7 +221,7 @@ export default function RegisterPage() {
 
                 <div className="mt-8 text-center text-sm text-muted-foreground">
                     {t('register.haveAccount')}{" "}
-                    <Link href="/auth/login" className="font-semibold text-primary hover:text-primary/80 transition-colors">
+                    <Link href="/auth/login" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:no-underline transition-colors">
                         {t('register.signIn')}
                     </Link>
                 </div>

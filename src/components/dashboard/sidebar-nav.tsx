@@ -164,7 +164,7 @@ export function SidebarNav() {
                             {!isCollapsed && (
                                 <button
                                     onClick={() => toggleGroup(group.key)}
-                                    className="flex items-center justify-between w-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 hover:text-foreground/80 transition-colors group"
+                                    className="flex items-center justify-between w-full px-3 py-1.5 text-[13px] font-bold uppercase tracking-widest text-muted-foreground/60 hover:text-foreground/80 transition-colors group"
                                 >
                                     {t(`nav.groups.${group.key}`)}
                                     <ChevronDown

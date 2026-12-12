@@ -400,7 +400,7 @@ function InteractiveContent() {
                                     className="text-sm font-mono h-10"
                                 />
                             </div>
-                            <p className="text-[11px] text-muted-foreground">
+                            <p className="text-[13px] text-muted-foreground">
                                 {t("targetDescription")}
                             </p>
                         </div>
@@ -441,7 +441,7 @@ function InteractiveContent() {
                                         <CardTitle className="text-base font-semibold text-foreground flex items-center gap-2">
                                             {preset.title}
                                         </CardTitle>
-                                        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                                        <span className="text-[13px] font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                                             {preset.badge}
                                         </span>
                                     </div>
@@ -458,7 +458,7 @@ function InteractiveContent() {
                                             <p className="text-xs font-semibold text-foreground">{preset.payload.title}</p>
                                             <p className="text-xs text-muted-foreground line-clamp-3">{preset.payload.body}</p>
                                             {preset.payload.footer && (
-                                                <p className="text-[10px] text-muted-foreground/80 italic">{preset.payload.footer}</p>
+                                                <p className="text-[13px] text-muted-foreground/80 italic">{preset.payload.footer}</p>
                                             )}
                                         </div>
 
@@ -705,11 +705,11 @@ function InteractiveContent() {
                                                     {body || "..."}
                                                 </p>
                                                 {footer && (
-                                                    <p className="text-[10px] text-muted-foreground pt-1 border-t border-border/20">
+                                                    <p className="text-[13px] text-muted-foreground pt-1 border-t border-border/20">
                                                         {footer}
                                                     </p>
                                                 )}
-                                                <div className="text-[9px] text-muted-foreground text-right mt-1">
+                                                <div className="text-[13px] text-muted-foreground text-right mt-1">
                                                     12:00 PM ✓✓
                                                 </div>
                                             </div>
@@ -733,7 +733,7 @@ function InteractiveContent() {
                                             )}
                                         </div>
 
-                                        <span className="text-[10px] text-muted-foreground mt-3">
+                                        <span className="text-[13px] text-muted-foreground mt-3">
                                             Native Flow Protocol Baileys
                                         </span>
                                     </div>
@@ -786,11 +786,11 @@ function InteractiveContent() {
                                             <span className="text-muted-foreground mx-1.5">{t("to")}</span>
                                             <span className="font-mono text-foreground">{log.target}</span>
                                             {log.error && (
-                                                <p className="text-[11px] text-destructive mt-0.5">{log.error}</p>
+                                                <p className="text-[13px] text-destructive mt-0.5">{log.error}</p>
                                             )}
                                         </div>
                                     </div>
-                                    <span className="text-[11px] text-muted-foreground">{log.timestamp}</span>
+                                    <span className="text-[13px] text-muted-foreground">{log.timestamp}</span>
                                 </div>
                             ))}
                         </div>

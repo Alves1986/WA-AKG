@@ -145,7 +145,7 @@ export default function NotificationAdminPage() {
                                 <div>
                                     <h4 className="font-semibold text-sm">{title || t("previewDefaultTitle")}</h4>
                                     <p className="text-xs text-muted-foreground mt-1">{message || t("previewDefaultMessage")}</p>
-                                    <p className="text-[10px] text-slate-400 mt-2">{t("justNow")}</p>
+                                    <p className="text-[13px] text-slate-400 mt-2">{t("justNow")}</p>
                                 </div>
                             </div>
                         </CardContent>

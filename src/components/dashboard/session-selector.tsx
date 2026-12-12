@@ -43,7 +43,7 @@ export function SessionSelector() {
                                     </span>
                                     <div className="flex flex-col">
                                         <span className="font-medium text-sm text-foreground">{s.name}</span>
-                                        <span className="text-[10px] text-muted-foreground font-mono">{s.sessionId}</span>
+                                        <span className="text-[13px] text-muted-foreground font-mono">{s.sessionId}</span>
                                     </div>
                                 </div>
                             </SelectItem>

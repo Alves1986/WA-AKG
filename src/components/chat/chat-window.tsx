@@ -428,7 +428,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                 </Avatar>
                 <div className="flex-1 min-w-0">
                     <h3 className="text-sm font-semibold text-foreground truncate">{displayName}</h3>
-                    <p className="text-[10px] text-muted-foreground truncate">{jid}</p>
+                    <p className="text-[13px] text-muted-foreground truncate">{jid}</p>
                 </div>
             </div>
 
@@ -444,7 +444,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                     )}
                     {!hasMore && messages.length > 0 && (
                         <div className="text-center py-4">
-                            <span className="text-[10px] font-medium text-muted-foreground bg-background/80 px-3 py-1 rounded-full border border-border/30">{t("beginningOfConversation")}</span>
+                            <span className="text-[13px] font-medium text-muted-foreground bg-background/80 px-3 py-1 rounded-full border border-border/30">{t("beginningOfConversation")}</span>
                         </div>
                     )}
                     {messages.length === 0 && !loading && (
@@ -456,7 +456,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                             <div key={msg.keyId} id={`msg-${msg.keyId}`}>
                                 {showDate && (
                                     <div className="flex justify-center my-3">
-                                        <span className="text-[10px] font-medium text-muted-foreground bg-background/80 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border border-border/30">
+                                        <span className="text-[13px] font-medium text-muted-foreground bg-background/80 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border border-border/30">
                                             {getDateLabel(msg.timestamp)}
                                         </span>
                                     </div>
@@ -475,7 +475,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                                         msg.fromMe ? "bg-primary text-primary-foreground rounded-br-sm" : "bg-background border border-border/40 rounded-bl-sm"
                                     )} onContextMenu={(e) => handleContextMenu(e, msg)}>
                                         {!msg.fromMe && jid.endsWith("@g.us") && msg.pushName && (
-                                            <span className="text-[10px] font-semibold text-primary block mb-0.5">{msg.pushName}</span>
+                                            <span className="text-[13px] font-semibold text-primary block mb-0.5">{msg.pushName}</span>
                                         )}
                                         {msg.quoted && (
                                             <div 
@@ -499,7 +499,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                                                     }
                                                 }}
                                             >
-                                                <span className="font-semibold block text-[10px]">
+                                                <span className="font-semibold block text-[13px]">
                                                     {msg.quoted.fromMe ? t("you") : (msg.quoted.pushName || msg.quoted.senderJid?.split('@')[0] || "Contact")}
                                                 </span>
                                                 <span className="line-clamp-2 block break-all text-xs">
@@ -552,7 +552,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                                         {(msg.content?.includes("[Interactive Response]") || msg.content?.includes("[Button Response]") || msg.content?.includes("[List Response]") || msg.content?.includes("[Button Reply]")) && (
                                             <div className="mb-1">
                                                 <span className={cn(
-                                                    "inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full",
+                                                    "inline-flex items-center gap-1 text-[13px] font-semibold px-2 py-0.5 rounded-full",
                                                     msg.fromMe ? "bg-white/20 text-primary-foreground" : "bg-primary/10 text-primary border border-primary/20"
                                                 )}>
                                                     <Sparkles className="h-2.5 w-2.5" /> {t("buttonClicked")}
@@ -562,7 +562,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                                         {/* Text */}
                                         <div className="flex items-end gap-2">
                                             <span className="flex-1 text-sm break-all whitespace-pre-wrap">{msg.content}</span>
-                                            <span className={cn("text-[9px] shrink-0 leading-none", msg.fromMe ? "text-primary-foreground/60" : "text-muted-foreground")}>
+                                            <span className={cn("text-[13px] shrink-0 leading-none", msg.fromMe ? "text-primary-foreground/60" : "text-muted-foreground")}>
                                                 {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                             </span>
                                         </div>
@@ -628,7 +628,7 @@ export function ChatWindow({ sessionId, jid, name, onBack }: ChatWindowProps) {
                         {replyingTo && (
                             <div className="mb-2 flex items-start gap-2 px-2 py-1.5 rounded-lg bg-muted/50 border-l-2 border-amber-500 text-xs animate-in slide-in-from-bottom-1 overflow-hidden">
                                 <div className="flex-1 min-w-0 overflow-hidden">
-                                    <span className="font-semibold text-amber-500 block text-[10px]">{t("replyingTo", { name: replyingTo.fromMe ? t("you") : (replyingTo.pushName || jid.split('@')[0]) })}</span>
+                                    <span className="font-semibold text-amber-500 block text-[13px]">{t("replyingTo", { name: replyingTo.fromMe ? t("you") : (replyingTo.pushName || jid.split('@')[0]) })}</span>
                                     <span className="text-muted-foreground truncate block w-full">{replyingTo.content || `[${replyingTo.type}]`}</span>
                                 </div>
                                 <button onClick={() => setReplyingTo(null)} className="p-0.5 text-muted-foreground hover:text-foreground shrink-0"><X className="h-3 w-3" /></button>
