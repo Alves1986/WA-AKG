@@ -390,3 +390,32 @@ model BroadcastRecipient {
 
   @@index([broadcastLogId])
 }
+
+
+// Ministral signup onboarding queue — events received via
+// POST /api/hooks/ministral (see docs/MINISTRAL-WEBHOOK.md).
+// The route only queues; contact/processing happens outside the WA-AKG.
+model OnboardingEvent {
+  id             String    @id @default(cuid())
+  eventId        String    @unique // sender event_id, idempotency key
+  event          String    // e.g. church.registered
+  churchId       String
+  churchName     String
+  city           String?
+  state          String?
+  ownerName      String
+  ownerEmail     String
+  ownerWhatsapp  String?   // E.164 when provided
+  whatsappOptIn  Boolean   @default(false)
+  plan           String?
+  trialEndsAt    DateTime?
+  source         String?
+  payload        Json      // raw payload as received
+  status         String    @default("PENDING") // PENDING, PROCESSED, TEST, IGNORED
+  occurredAt     DateTime
+  receivedAt     DateTime  @default(now())
+  processedAt    DateTime?
+
+  @@index([status, receivedAt])
+  @@index([churchId])
+}
