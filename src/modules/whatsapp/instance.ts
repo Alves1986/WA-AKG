@@ -71,6 +71,26 @@ export class WhatsAppInstance {
             syncFullHistory: true,
         });
 
+        // Ack top-level <status> stanzas (contacts' statuses). Baileys rc14
+        // has no CB:status handler; unacked status stanzas make WhatsApp
+        // drop the connection with stream:error (ack class="status")
+        // roughly every 50 minutes and hold the offline queue.
+        (this.socket as any).ws?.on("CB:status", async (node: any) => {
+            try {
+                const attrs: Record<string, string> = {
+                    id: node.attrs.id,
+                    to: node.attrs.from,
+                    class: "status",
+                };
+                if (node.attrs.participant) attrs.participant = node.attrs.participant;
+                if (node.attrs.recipient) attrs.recipient = node.attrs.recipient;
+                if (node.attrs.type) attrs.type = node.attrs.type;
+                await (this.socket as any).sendNode({ tag: "ack", attrs });
+            } catch {
+                // A failed status ack must not break message processing.
+            }
+        });
+
         // Attach Lekzo Baileys compatible helper methods
         const currentSocket = this.socket as any;
         currentSocket.newsletterId = async (url: string) => {
@@ -133,6 +153,9 @@ export class WhatsAppInstance {
             if (connection === "close") {
                 const code = (lastDisconnect?.error as any)?.output?.statusCode;
                 const isLoggedOut = code === DisconnectReason.loggedOut;
+                logger.warn("Instance",
+                    `Session ${this.sessionId} connection closed (statusCode=${code ?? "unknown"}).`
+                );
 
                 if (isLoggedOut) {
                     // Logged out: stop permanently, remove from memory
